@@ -215,7 +215,7 @@ dependencies {
     compileOnly project(":common")
 
     compileOnly('net.luckperms:api:5.4')
-    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.google.code.gson:gson:2.8.9'
     compileOnly 'org.spongepowered:mixin:0.8.5'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
