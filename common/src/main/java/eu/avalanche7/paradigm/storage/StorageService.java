@@ -26,6 +26,7 @@ import eu.avalanche7.paradigm.data.WarpStore;
 import eu.avalanche7.paradigm.modules.audit.AuditRepository;
 import eu.avalanche7.paradigm.modules.discord.DiscordAccountLinks;
 import eu.avalanche7.paradigm.modules.discord.DiscordTicketRoomStore;
+import eu.avalanche7.paradigm.modules.economy.SqlEconomyRepository;
 import eu.avalanche7.paradigm.platform.Interfaces.IConfig;
 import eu.avalanche7.paradigm.storage.identity.ServerIdentity;
 import eu.avalanche7.paradigm.storage.identity.ServerIdentityService;
@@ -536,6 +537,11 @@ public class StorageService implements AutoCloseable {
         if (!isMysqlActive()) throw new StorageException("Cross-server Dashboard login requires active shared MySQL/MariaDB storage.");
         return requireProvider().dashboardLogins();
     }
+    public SqlEconomyRepository economy() {
+        if (activeProvider instanceof SqlStorageProvider sql && isSqlAuthoritative()) return sql.economy();
+        throw new StorageException("Economy requires active SQL storage.");
+    }
+
     public DiscordTicketRoomStore discordTicketRooms() {
         StorageProvider provider = activeProvider;
         if (!(provider instanceof SqlStorageProvider sql)) {

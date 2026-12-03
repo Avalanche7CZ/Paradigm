@@ -51,6 +51,7 @@ import eu.avalanche7.paradigm.modules.commands.moderation.TempMuteCommand;
 import eu.avalanche7.paradigm.modules.commands.moderation.WarnCommand;
 import eu.avalanche7.paradigm.modules.dashboard.LocalDashboardModule;
 import eu.avalanche7.paradigm.modules.discord.DiscordModule;
+import eu.avalanche7.paradigm.modules.economy.EconomyModule;
 import eu.avalanche7.paradigm.modules.holograms.Holograms;
 import eu.avalanche7.paradigm.modules.menus.Menus;
 import eu.avalanche7.paradigm.modules.playtime.PlaytimeModule;
@@ -106,6 +107,7 @@ public final class ParadigmModules {
         modules.add(new SeenCommand());
         modules.add(new AfkModule());
         modules.add(new PlaytimeModule());
+        modules.add(new EconomyModule());
         modules.add(new IgnoreCommand());
         modules.add(new GamemodeCommand());
         modules.add(new FlyCommand());

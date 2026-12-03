@@ -690,5 +690,40 @@
       "reopen_window": "Ticket {ticket} už nemůžeš znovu otevřít. Požádej personál.",
       "permission_denied": "Na tuto akci nemáš oprávnění."
     }
+  },
+  "economy": {
+    "balance": "{player}: {balance}",
+    "paid": "Hráči {player} jste zaplatili {amount}. Váš zůstatek je {balance}.",
+    "updated": "Zůstatek hráče {player} je nyní {balance}. Transakce č. {id}.",
+    "leaderboard": "Žebříček zůstatků, strana {page}",
+    "rank": "#{rank} {player}: {balance}",
+    "history": "Historie transakcí hráče {player}, strana {page}",
+    "entry": "#{id} {time} {type}: {amount} | {sender} → {recipient} | zůstatek {balance} | {source} | {actor} | {reason}",
+    "empty": "Na této stránce nejsou žádné záznamy.",
+    "invalid_page": "Číslo stránky musí být kladné celé číslo.",
+    "player_only": "Tento příkaz vyžaduje hráče nebo výslovné uvedení cílového hráče.",
+    "type": {
+      "initial_balance": "Počáteční zůstatek",
+      "transfer": "Převod",
+      "deposit": "Vklad",
+      "withdraw": "Výběr",
+      "set": "Nastavení zůstatku",
+      "reset": "Obnovení zůstatku"
+    },
+    "error": {
+      "invalid_amount": "Zadejte platnou částku s povoleným počtem desetinných míst a dodržte minimální výši platby.",
+      "insufficient_funds": "Na účtu není dost prostředků.",
+      "balance_limit": "Výsledný zůstatek by překročil povolený limit.",
+      "account_not_found": "Tomuto jménu nebo UUID neodpovídá žádný jednoznačně identifikovaný známý hráč.",
+      "self_transfer": "Nemůžete platit sami sobě.",
+      "payments_disabled": "Platby mezi hráči jsou vypnuté.",
+      "offline_recipient": "Příjemce musí být online.",
+      "not_authorized": "Pro tuto operaci nemáte oprávnění.",
+      "feature_disabled": "Tato funkce ekonomiky je vypnutá.",
+      "module_disabled": "Ekonomika je vypnutá.",
+      "precision_mismatch": "Přesnost měny neodpovídá uloženým datům. Obraťte se na správce.",
+      "outcome_unknown": "Výsledek transakce nelze potvrdit. Před opakováním zkontrolujte historii.",
+      "storage_error": "Úložiště ekonomiky není dostupné nebo operace selhala."
+    }
   }
 }

@@ -82,6 +82,7 @@ ForgeAnnoucements-1.0.0/plugin.yml
 !/common/src/test/java/eu/avalanche7/paradigm/modules/discord/DiscordTicketRoomsTest.java
 !/common/src/test/java/eu/avalanche7/paradigm/modules/moderation/PunishmentServiceLifecycleTest.java
 !/common/src/test/java/eu/avalanche7/paradigm/modules/playtime/*Test.java
+!/common/src/test/java/eu/avalanche7/paradigm/modules/economy/*Test.java
 !/common/src/test/java/eu/avalanche7/paradigm/modules/tab/TablistLifecycleTest.java
 !/common/src/test/java/eu/avalanche7/paradigm/modules/tickets/SqlTicketRepositoryTest.java
 !/common/src/test/java/eu/avalanche7/paradigm/modules/tickets/TicketTestData.java

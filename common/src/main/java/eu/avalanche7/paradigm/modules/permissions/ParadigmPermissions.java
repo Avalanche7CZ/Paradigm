@@ -69,6 +69,27 @@ public final class ParadigmPermissions {
             def("paradigm.afk", EVERYONE, "Allows toggling AFK status with /afk.");
     public static final PermissionDefinition PLAYTIME =
             def("paradigm.playtime", EVERYONE, "Allows checking your own cumulative playtime with /playtime.");
+    public static final PermissionDefinition ECONOMY_BALANCE =
+            def("paradigm.economy.balance", EVERYONE, "View your own economy balance.");
+    public static final PermissionDefinition ECONOMY_BALANCE_OTHERS =
+            def("paradigm.economy.balance.others", OP, "View another player’s economy balance.");
+    public static final PermissionDefinition ECONOMY_PAY =
+            def("paradigm.economy.pay", EVERYONE, "Send a player an economy payment.");
+    public static final PermissionDefinition ECONOMY_BALTOP =
+            def("paradigm.economy.baltop", EVERYONE, "View the economy leaderboard.");
+    public static final PermissionDefinition ECONOMY_TRANSACTIONS =
+            def("paradigm.economy.transactions", EVERYONE, "View your own economy transaction history.");
+    public static final PermissionDefinition ECONOMY_GIVE =
+            def("paradigm.economy.admin.give", OP, "Deposit money into player economy accounts.");
+    public static final PermissionDefinition ECONOMY_TAKE =
+            def("paradigm.economy.admin.take", OP, "Withdraw money from player economy accounts.");
+    public static final PermissionDefinition ECONOMY_SET =
+            def("paradigm.economy.admin.set", OP, "Set player economy balances.");
+    public static final PermissionDefinition ECONOMY_RESET =
+            def("paradigm.economy.admin.reset", OP, "Reset player economy balances to the starting amount.");
+    public static final PermissionDefinition ECONOMY_HISTORY =
+            def("paradigm.economy.admin.history", OP, "View other players’ economy transaction history.");
+
     public static final PermissionDefinition PLAYTIME_OTHERS =
             def("paradigm.playtime.others", OP, "Allows checking another player's playtime, including offline players.");
     public static final PermissionDefinition GAMEMODE =
@@ -324,6 +345,8 @@ public final class ParadigmPermissions {
             GROUP_MANAGE, DISCORD_MANAGE,
             PRIVATE_MESSAGE, PRIVATE_REPLY, SOCIAL_SPY, SPAWN, SET_SPAWN, SEEN, IGNORE,
             AFK, PLAYTIME, PLAYTIME_OTHERS,
+            ECONOMY_BALANCE, ECONOMY_BALANCE_OTHERS, ECONOMY_PAY, ECONOMY_BALTOP, ECONOMY_TRANSACTIONS,
+            ECONOMY_GIVE, ECONOMY_TAKE, ECONOMY_SET, ECONOMY_RESET, ECONOMY_HISTORY,
             GAMEMODE, GAMEMODE_OTHERS, FLY, FLY_OTHERS, CLEAR_INVENTORY, CLEAR_INVENTORY_OTHERS,
             TIME, WEATHER, SPEED, SPEED_OTHERS, FEED, FEED_OTHERS, HEAL, HEAL_OTHERS, TP, TP_PLAYER, TP_OTHERS, WORKBENCH, ENDER_CHEST,
             HOME_USE, HOME_OTHERS, HOME_SET, HOME_DELETE, HOME_LIST, HOME_LIMIT_TEMPLATE, HOME_LIMIT_UNLIMITED,

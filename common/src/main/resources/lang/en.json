@@ -690,5 +690,40 @@
       "reopen_window": "Ticket {ticket} can no longer be reopened by you. Ask staff.",
       "permission_denied": "You do not have permission to do that."
     }
+  },
+  "economy": {
+    "balance": "{player}: {balance}",
+    "paid": "Paid {amount} to {player}. Your balance is {balance}.",
+    "updated": "Updated {player}'s balance to {balance}. Transaction #{id}.",
+    "leaderboard": "Balance leaderboard, page {page}",
+    "rank": "#{rank} {player}: {balance}",
+    "history": "Transaction history for {player}, page {page}",
+    "entry": "#{id} {time} {type}: {amount} | {sender} → {recipient} | balance {balance} | {source} | {actor} | {reason}",
+    "empty": "No entries on this page.",
+    "invalid_page": "Page must be a positive whole number.",
+    "player_only": "This command requires a player or an explicit player target.",
+    "type": {
+      "initial_balance": "Starting balance",
+      "transfer": "Transfer",
+      "deposit": "Deposit",
+      "withdraw": "Withdrawal",
+      "set": "Set balance",
+      "reset": "Reset balance"
+    },
+    "error": {
+      "invalid_amount": "Enter a valid amount using the configured currency precision and payment minimum.",
+      "insufficient_funds": "The account has insufficient funds.",
+      "balance_limit": "The resulting balance would exceed the currency limit.",
+      "account_not_found": "No unique known player matches that name or UUID.",
+      "self_transfer": "You cannot pay yourself.",
+      "payments_disabled": "Player payments are disabled.",
+      "offline_recipient": "The recipient must be online.",
+      "not_authorized": "You are not authorized to run this economy operation.",
+      "feature_disabled": "This economy feature is disabled.",
+      "module_disabled": "Economy is disabled.",
+      "precision_mismatch": "Economy currency precision does not match stored data. Contact an administrator.",
+      "outcome_unknown": "The transaction outcome could not be confirmed. Check the history before trying again.",
+      "storage_error": "Economy storage is unavailable or the operation failed."
+    }
   }
 }

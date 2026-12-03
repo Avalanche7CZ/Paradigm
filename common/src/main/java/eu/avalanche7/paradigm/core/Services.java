@@ -21,6 +21,7 @@ import eu.avalanche7.paradigm.modules.chat.ChatFormatter;
 import eu.avalanche7.paradigm.modules.commands.AutomaticSpawnPlacement;
 import eu.avalanche7.paradigm.modules.dashboard.customcommands.CustomCommandAdminService;
 import eu.avalanche7.paradigm.modules.discord.DiscordService;
+import eu.avalanche7.paradigm.modules.economy.ParadigmEconomy;
 import eu.avalanche7.paradigm.modules.holograms.HologramService;
 import eu.avalanche7.paradigm.modules.menus.MenuActions;
 import eu.avalanche7.paradigm.modules.menus.MenuRegistry;
@@ -129,6 +130,12 @@ public class Services {
         if (nicknameService == null) nicknameService = new eu.avalanche7.paradigm.modules.nick.NicknameService(
                 () -> getStorageService().players(), () -> getPlatformAdapter() != null ? getPlatformAdapter().getOnlinePlayers() : java.util.List.of());
         return nicknameService;
+    }
+
+    private final ParadigmEconomy economy = new ParadigmEconomy(this);
+
+    public ParadigmEconomy getEconomy() {
+        return economy;
     }
 
     private final eu.avalanche7.paradigm.modules.vanish.VanishService vanishService =

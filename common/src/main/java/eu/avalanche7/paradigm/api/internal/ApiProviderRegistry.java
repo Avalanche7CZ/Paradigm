@@ -6,6 +6,7 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
 import eu.avalanche7.paradigm.api.ApiCapability;
+import eu.avalanche7.paradigm.api.EconomyService;
 import eu.avalanche7.paradigm.api.MessageResult;
 import eu.avalanche7.paradigm.api.MessageService;
 import eu.avalanche7.paradigm.api.PermissionContext;
@@ -18,6 +19,11 @@ import eu.avalanche7.paradigm.api.Registration;
 import eu.avalanche7.paradigm.api.RegistrationStatus;
 
 public final class ApiProviderRegistry {
+    private static final EconomyService DISABLED_ECONOMY =
+            new EconomyService() {};
+
+    static EconomyService disabledEconomy() { return DISABLED_ECONOMY; }
+
     private static final ApiProvider UNAVAILABLE = new UnavailableProvider();
     private static final AtomicReference<ApiProvider> CURRENT = new AtomicReference<>(UNAVAILABLE);
 

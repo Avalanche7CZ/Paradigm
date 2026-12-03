@@ -47,6 +47,11 @@ public final class CommandCatalog {
             entry("seen", true, false, true, "seen"),
             entry("afk", true, false, true, "afk"),
             entry("playtime", true, false, true, "playtime"),
+            entry("balance", true, false, true, "balance", "bal", "money"),
+            entry("pay", true, false, true, "pay"),
+            entry("baltop", true, false, true, "baltop"),
+            entry("transactions", true, false, true, "transactions"),
+            entry("eco", true, false, true, "eco"),
             entry("ticket", true, false, true, "ticket"),
             entry("tickets", true, false, true, "tickets"),
             entry("ignore", true, false, true, "ignore"),
@@ -148,6 +153,7 @@ public final class CommandCatalog {
         own(modules, "Seen", "seen");
         own(modules, "Afk", "afk");
         own(modules, "Playtime", "playtime");
+        own(modules, "Economy", "balance", "pay", "baltop", "transactions", "eco");
         own(modules, "Tickets", "ticket", "tickets");
         own(modules, "Ignore", "ignore", "unignore");
         own(modules, "Speed", "speed");

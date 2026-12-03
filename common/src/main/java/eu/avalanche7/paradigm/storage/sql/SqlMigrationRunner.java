@@ -331,6 +331,7 @@ public class SqlMigrationRunner implements MigrationRunner {
                 case 26 -> "discord_account_links";
                 case 27 -> "discord_ticket_rooms";
                 case 28 -> "discord_ticket_replies";
+                case 29 -> "economy";
                 default -> "migration";
             } + ".sql";
             String sql = resourceText(resource);

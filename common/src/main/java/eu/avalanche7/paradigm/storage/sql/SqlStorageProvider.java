@@ -6,6 +6,7 @@ import eu.avalanche7.paradigm.modules.audit.AuditRepository;
 import eu.avalanche7.paradigm.modules.audit.SqlAuditRepository;
 import eu.avalanche7.paradigm.modules.discord.DiscordAccountLinks;
 import eu.avalanche7.paradigm.modules.discord.DiscordTicketRoomStore;
+import eu.avalanche7.paradigm.modules.economy.SqlEconomyRepository;
 import eu.avalanche7.paradigm.modules.tickets.SqlTicketRepository;
 import eu.avalanche7.paradigm.modules.tickets.TicketRepository;
 import eu.avalanche7.paradigm.storage.StorageCompatibilityException;
@@ -44,6 +45,7 @@ public class SqlStorageProvider implements StorageProvider {
     private ManagedConfigRepository managedConfig;
     private AuditRepository audit;
     private SqlTicketRepository tickets;
+    private final SqlEconomyRepository economy;
     private boolean serverRegistered;
 
     public SqlStorageProvider(
@@ -64,6 +66,7 @@ public class SqlStorageProvider implements StorageProvider {
         this.migrations = new SqlMigrationRunner(connections, logger);
         this.executor = new SqlExecutor(connections);
         this.permissions = new SqlPermissionRepository(executor, context);
+        this.economy = new SqlEconomyRepository(executor, context);
     }
 
     @Override
@@ -96,6 +99,10 @@ public class SqlStorageProvider implements StorageProvider {
     @Override public ServerRepository servers() { return servers; }
     @Override public ManagedConfigRepository managedConfig() { return managedConfig; }
     @Override public AuditRepository audit() { return audit; }
+    public SqlEconomyRepository economy() {
+        return economy;
+    }
+
     @Override public TicketRepository tickets() { return tickets; }
     @Override public eu.avalanche7.paradigm.storage.repository.DashboardLoginRepository dashboardLogins() { return new SqlDashboardLoginRepository(executor); }
 

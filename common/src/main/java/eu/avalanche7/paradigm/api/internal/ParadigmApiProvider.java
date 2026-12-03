@@ -1,11 +1,13 @@
 package eu.avalanche7.paradigm.api.internal;
 
+import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import eu.avalanche7.paradigm.api.ApiCapability;
+import eu.avalanche7.paradigm.api.EconomyService;
 import eu.avalanche7.paradigm.api.MessageResult;
 import eu.avalanche7.paradigm.api.MessageService;
 import eu.avalanche7.paradigm.api.PermissionContext;
@@ -33,6 +35,14 @@ public final class ParadigmApiProvider implements ApiProvider {
             ApiCapability.EXTERNAL_PLACEHOLDERS
     );
 
+    private static final Set<ApiCapability> ECONOMY_CAPABILITIES;
+
+    static {
+        var capabilities = EnumSet.copyOf(CAPABILITIES);
+        capabilities.add(ApiCapability.ECONOMY);
+        ECONOMY_CAPABILITIES = Set.copyOf(capabilities);
+    }
+
     private final Services services;
     private final String modVersion;
     private final ExternalPlaceholderRegistry externalPlaceholders;
@@ -50,10 +60,16 @@ public final class ParadigmApiProvider implements ApiProvider {
 
     @Override public boolean available() { return active.get(); }
     @Override public String modVersion() { return modVersion; }
-    @Override public Set<ApiCapability> capabilities() { return active.get() ? CAPABILITIES : Set.of(); }
+    @Override public Set<ApiCapability> capabilities() {
+        if (!active.get()) return Set.of();
+        return economy().available() ? ECONOMY_CAPABILITIES : CAPABILITIES;
+    }
     @Override public PermissionService permissions() { return permissions; }
     @Override public MessageService messages() { return messages; }
     @Override public PlaceholderService placeholders() { return placeholders; }
+    @Override public EconomyService economy() {
+        return active.get() ? services.getEconomy() : ApiProviderRegistry.disabledEconomy();
+    }
 
     @Override
     public String resolveExternalPlaceholders(String text, UUID playerUuid) {

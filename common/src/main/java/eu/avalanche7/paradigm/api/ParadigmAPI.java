@@ -34,6 +34,10 @@ public final class ParadigmAPI {
         return ApiProviderRegistry.provider().messages();
     }
 
+    public static EconomyService economy() {
+        return ApiProviderRegistry.provider().economy();
+    }
+
     public static PlaceholderService placeholders() {
         return ApiProviderRegistry.provider().placeholders();
     }
